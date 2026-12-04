@@ -68,7 +68,7 @@ section.bloque{padding-block:104px}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
 .marca img{width:44px;height:44px}
 .marca span{font:500 15px/1.1 var(--f-eti);letter-spacing:.24em;text-transform:uppercase}
-.top nav{display:flex;gap:22px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
+.top nav{display:flex;gap:16px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
 .top nav::-webkit-scrollbar{display:none}
 .top nav a{text-decoration:none;font:600 11px/1 var(--f-txt);letter-spacing:.16em;text-transform:uppercase;color:var(--lila);white-space:nowrap;padding-block:10px}
 .top nav a:hover{color:var(--crema)}
@@ -118,6 +118,26 @@ section.bloque{padding-block:104px}
 .serv.destacado .pie{color:var(--lila)}
 .nota-precios{margin-top:22px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 18px}
 .nota-precios b{color:var(--ink)}
+
+/* online */
+.online{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border:1px solid var(--linea);background:var(--papel)}
+.online .precio{background:var(--noche);color:var(--crema);padding:40px 36px;display:flex;flex-direction:column;gap:18px;border:1px solid var(--oro)}
+.online .cifra{font:400 clamp(56px,7vw,84px)/1 var(--f-tit);font-variant-numeric:tabular-nums}
+.online .cifra small{font:500 16px/1.3 var(--f-eti);letter-spacing:.2em;text-transform:uppercase;color:var(--lila);display:block;margin-top:10px}
+.online .precio p{color:var(--lila);font-size:15px}
+.online .precio .btn{width:100%}
+.online .info{padding:40px 36px;display:grid;gap:26px;align-content:start}
+.online .inc{display:grid;gap:18px}
+.online .inc div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start}
+.online .inc img{width:44px;height:44px}
+.online .inc b{font:400 19px/1.25 var(--f-tit);display:block;margin-bottom:4px}
+.online .inc p{color:var(--mute);font-size:15px}
+.online table{width:100%;border-collapse:collapse;font-size:14.5px}
+.online td{padding:10px 0;border-top:1px solid var(--linea)}
+.online td:last-child{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.online .sub{font:500 15px/1 var(--f-eti);letter-spacing:.24em;text-transform:uppercase;color:var(--oro-osc);margin-bottom:6px}
+.online .pagos{display:flex;flex-wrap:wrap;gap:8px}
+.online .pagos span{font:500 13px/1 var(--f-eti);letter-spacing:.18em;text-transform:uppercase;padding:8px 12px;border:1px solid var(--linea);background:#fff}
 
 /* proceso */
 .proceso{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px}
@@ -234,7 +254,7 @@ footer .redes{display:flex;gap:18px}
   .contraste{grid-template-columns:1fr}
   .flecha{height:56px}
   .flecha i{transform:rotate(90deg)}
-  .destacado-caso,.calc,.sobre,.cierre-cta{grid-template-columns:1fr}
+  .destacado-caso,.calc,.sobre,.cierre-cta,.online{grid-template-columns:1fr}
   .destacado-caso .grande{min-height:280px}
   .resumen{position:static}
   .top nav{display:none}
@@ -243,7 +263,7 @@ footer .redes{display:flex;gap:18px}
 @media (max-width:560px){
   section.bloque{padding-block:72px}
   .guias,.contacto,.proceso,.datos{grid-template-columns:1fr}
-  .calc form,.resumen{padding:24px}
+  .calc form,.resumen,.online .precio,.online .info{padding:24px}
   .lado{padding:26px}
   .marca span{display:none}
   .op{grid-template-columns:22px minmax(0,1fr);}
@@ -255,7 +275,7 @@ footer .redes{display:flex;gap:18px}
 .hero .wrap>*{animation:mfRise .9s cubic-bezier(.2,.7,.2,1) both}
 .hero .wrap>:nth-child(2){animation-delay:.15s}.hero .wrap>:nth-child(3){animation-delay:.28s}.hero .wrap>:nth-child(4){animation-delay:.4s}.hero .wrap>:nth-child(5){animation-delay:.52s}.hero .wrap>:nth-child(6){animation-delay:.6s}.hero .wrap>:nth-child(7){animation-delay:.68s}.hero .wrap>:nth-child(8){animation-delay:.8s}
 .btn.oro{animation:mfGlow 2.4s ease-in-out infinite}
-.js-anim :is(.bloque .cab>*,.contraste>*,.serv,.nota-precios,.paso,.destacado-caso>*,.caso,.calc>*,.guia,.sobre>*,.canal,.cierre-cta){opacity:0;translate:0 22px;transition:opacity .8s ease var(--d,0s),translate .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .25s,box-shadow .25s,border-color .2s}
+.js-anim :is(.bloque .cab>*,.contraste>*,.serv,.online>*,.nota-precios,.paso,.destacado-caso>*,.caso,.calc>*,.guia,.sobre>*,.canal,.cierre-cta){opacity:0;translate:0 22px;transition:opacity .8s ease var(--d,0s),translate .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .25s,box-shadow .25s,border-color .2s}
 .js-anim .vis{opacity:1!important;translate:0 0!important}
 .serv:hover,.caso:hover,.canal:hover,.paso:hover{transform:translateY(-6px);box-shadow:0 16px 28px -18px rgba(11,27,43,.55)}
 .guia:hover{box-shadow:0 16px 28px -18px rgba(0,0,0,.7)}
@@ -274,6 +294,7 @@ footer .redes{display:flex;gap:18px}
     <a class="marca" href="#inicio"><img src="img/logo.svg" alt="Morffi Diseño Estudio"><span>Morffi Diseño</span></a>
     <nav aria-label="Secciones">
       <a href="#servicios">Servicios</a>
+      <a href="#online">Online</a>
       <a href="#casos">Casos de éxito</a>
       <a href="#presupuesto">Presupuesto</a>
       <a href="#guias">Guías gratis</a>
@@ -388,6 +409,43 @@ footer .redes{display:flex;gap:18px}
   </div>
 </section>
 
+<section class="bloque" id="online" style="padding-top:0">
+  <div class="wrap">
+    <div class="cab">
+      <div class="eti">Interiorismo online · Todo el mundo</div>
+      <h2>Rediseña tu espacio desde cualquier lugar</h2>
+      <p class="lead">Envíame una foto de tu estancia y te devuelvo su nuevo diseño en dos renders fotorrealistas, con la lista de la compra lista para pedir en tus tiendas locales o en Amazon.</p>
+    </div>
+    <div class="online">
+      <div class="precio">
+        <span class="eti">Precio por estancia</span>
+        <div class="cifra"><span class="dorado">50 €</span><small>+ IGIC · por estancia</small></div>
+        <p>Salón, cocina, dormitorio, baño, despacho, terraza, entrada o una zona de tu negocio. Mismo precio para cualquier estancia.</p>
+        <a class="btn oro" href="https://wa.me/34625937493?text=Hola%20Nery%2C%20quiero%20el%20dise%C3%B1o%20online%20de%20una%20estancia%20(50%20%E2%82%AC%20%2B%20IGIC).%20Te%20env%C3%ADo%20la%20foto." target="_blank" rel="noopener">Pedir mi diseño</a>
+        <a class="btn linea" href="guias/tarifas-interiorismo-online-morffi.pdf" target="_blank" rel="noopener">Descargar tarifas (PDF)</a>
+      </div>
+      <div class="info">
+        <div class="inc">
+          <div><img src="img/pictograma_10_before-after.svg" alt=""><span><b>2 renders fotorrealistas</b><p>Hechos sobre tu foto original, con el mismo ángulo, plano y posición de cámara.</p></span></div>
+          <div><img src="img/pictograma_08_interiores.svg" alt=""><span><b>Lista de la compra</b><p>Muebles y decoración del diseño con enlaces en tiendas locales de tu zona o en Amazon.</p></span></div>
+          <div><img src="img/pictograma_04_exito.svg" alt=""><span><b>100 % online</b><p>Sin visitas ni desplazamientos, estés en Canarias o en cualquier parte del mundo.</p></span></div>
+        </div>
+        <div>
+          <div class="sub">Opcionales</div>
+          <table>
+            <tr><td>Render extra</td><td>15 € + IGIC</td></tr>
+            <tr><td>Revisión extra</td><td>10 € + IGIC</td></tr>
+          </table>
+        </div>
+        <div>
+          <div class="sub">Forma de pago · 100 % al hacer el pedido</div>
+          <div class="pagos"><span>Transferencia</span><span>Bizum</span><span>PayPal</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="bloque oscuro">
   <div class="wrap">
     <div class="cab">
@@ -448,6 +506,7 @@ footer .redes{display:flex;gap:18px}
       <form id="form-presupuesto" novalidate>
         <fieldset>
           <legend><img src="img/pictograma_08_interiores.svg" alt="">Interiorismo</legend>
+          <label class="op"><input type="checkbox" data-id="online" data-nombre="Interiorismo online (2 renders + lista de compra)" data-precio="50" data-cant="cant-online"><span>Interiorismo online<small>2 renders + lista de compra · por estancia</small></span><span class="cant"><input type="number" id="cant-online" min="1" max="10" value="1" aria-label="Número de estancias online"><span class="pr">× 50 €</span></span></label>
           <label class="op"><input type="checkbox" data-id="asesoria" data-nombre="Asesoría online" data-precio="120"><span>Asesoría online<small>Videollamada, plano y lista de compra</small></span><span class="pr">120 €</span></label>
           <label class="op"><input type="checkbox" data-id="estancia" data-nombre="Dormitorio, baño o cocina" data-precio="450" data-cant="cant-estancia"><span>Dormitorio, baño o cocina<small>Precio por estancia</small></span><span class="cant"><input type="number" id="cant-estancia" min="1" max="10" value="1" aria-label="Número de estancias"><span class="pr">× 450 €</span></span></label>
           <label class="op"><input type="checkbox" data-id="salon" data-nombre="Salón-comedor" data-precio="690"><span>Salón-comedor</span><span class="pr">690 €</span></label>
@@ -648,7 +707,7 @@ footer .redes{display:flex;gap:18px}
   if(!document.documentElement.classList.contains('js-anim'))return;
   var c=document.querySelector('.confianza');
   if(c){var h=c.innerHTML,p=document.createElement('div');p.className='pista';p.innerHTML=h+h+h+h;c.innerHTML='';c.appendChild(p);c.classList.add('cinta');}
-  var sel='.bloque .cab>*,.contraste>*,.serv,.nota-precios,.paso,.destacado-caso>*,.caso,.calc>*,.guia,.sobre>*,.canal,.cierre-cta';
+  var sel='.bloque .cab>*,.contraste>*,.serv,.online>*,.nota-precios,.paso,.destacado-caso>*,.caso,.calc>*,.guia,.sobre>*,.canal,.cierre-cta';
   var els=[].slice.call(document.querySelectorAll(sel));
   els.forEach(function(el){var hs=[].slice.call(el.parentNode.children).filter(function(x){return els.indexOf(x)>-1});el.style.setProperty('--d',(hs.indexOf(el)%6)*0.09+'s');});
   if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('vis')});return;}
