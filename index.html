@@ -405,7 +405,7 @@ footer .redes{display:flex;gap:18px}
         <p class="pie">El alcance se define en la llamada de diagnóstico.</p>
       </article>
     </div>
-    <div class="nota-precios"><span>Precios <b>+ IGIC 7 %</b></span><span>Pago 40 / 30 / 30</span><span><b>Pack Lanzamiento −20 %</b> · 3 plazas a cambio de testimonio</span></div>
+    <div class="nota-precios"><span>Precios finales <b>sin IGIC</b></span><span>Pago 40 / 30 / 30</span><span><b>Pack Lanzamiento −20 %</b> · 3 plazas a cambio de testimonio</span></div>
   </div>
 </section>
 
@@ -419,9 +419,9 @@ footer .redes{display:flex;gap:18px}
     <div class="online">
       <div class="precio">
         <span class="eti">Precio por estancia</span>
-        <div class="cifra"><span class="dorado">50 €</span><small>+ IGIC · por estancia</small></div>
+        <div class="cifra"><span class="dorado">50 €</span><small>por estancia · sin IGIC</small></div>
         <p>Salón, cocina, dormitorio, baño, despacho, terraza, entrada o una zona de tu negocio. Mismo precio para cualquier estancia.</p>
-        <a class="btn oro" href="https://wa.me/34625937493?text=Hola%20Nery%2C%20quiero%20el%20dise%C3%B1o%20online%20de%20una%20estancia%20(50%20%E2%82%AC%20%2B%20IGIC).%20Te%20env%C3%ADo%20la%20foto." target="_blank" rel="noopener">Pedir mi diseño</a>
+        <a class="btn oro" href="https://wa.me/34625937493?text=Hola%20Nery%2C%20quiero%20el%20dise%C3%B1o%20online%20de%20una%20estancia%20(50%20%E2%82%AC).%20Te%20env%C3%ADo%20la%20foto." target="_blank" rel="noopener">Pedir mi diseño</a>
         <a class="btn linea" href="guias/tarifas-interiorismo-online-morffi.pdf" target="_blank" rel="noopener">Descargar tarifas (PDF)</a>
       </div>
       <div class="info">
@@ -433,8 +433,8 @@ footer .redes{display:flex;gap:18px}
         <div>
           <div class="sub">Opcionales</div>
           <table>
-            <tr><td>Render extra</td><td>15 € + IGIC</td></tr>
-            <tr><td>Revisión extra</td><td>10 € + IGIC</td></tr>
+            <tr><td>Render extra</td><td>15 €</td></tr>
+            <tr><td>Revisión extra</td><td>10 €</td></tr>
           </table>
         </div>
         <div>
@@ -542,8 +542,7 @@ footer .redes{display:flex;gap:18px}
       <aside class="resumen" aria-live="polite">
         <span class="eti">Tu presupuesto estimado</span>
         <div class="total" id="total">0 €</div>
-        <div class="igic"><span>Base</span><span id="base">0 €</span></div>
-        <div class="igic"><span>IGIC 7 %</span><span id="igic">0 €</span></div>
+        <div class="igic"><span>Precio final, sin IGIC</span><span></span></div>
         <div class="sep"></div>
         <div class="lineas" id="lineas"><p class="vacio">Marca uno o varios servicios para ver tu estimación.</p></div>
         <div class="pack"><b>Pack Lanzamiento −20 %:</b> quedan plazas limitadas a cambio de testimonio y fotos del proyecto. Pregúntame en la llamada.</div>
@@ -626,7 +625,7 @@ footer .redes{display:flex;gap:18px}
 (function(){
   var euros=function(n){return n.toLocaleString('es-ES',{maximumFractionDigits:0})+' €'};
   var checks=[].slice.call(document.querySelectorAll('#form-presupuesto input[type=checkbox]'));
-  var lineas=document.getElementById('lineas'),totalEl=document.getElementById('total'),baseEl=document.getElementById('base'),igicEl=document.getElementById('igic');
+  var lineas=document.getElementById('lineas'),totalEl=document.getElementById('total');
   var wa=document.getElementById('enviar-wa'),err=document.getElementById('error');
   var t=document.getElementById('toast'),th;
   function aviso(m){t.textContent=m;t.hidden=false;clearTimeout(th);th=setTimeout(function(){t.hidden=true},2200)}
@@ -643,13 +642,12 @@ footer .redes{display:flex;gap:18px}
       var det=c.dataset.unidad?nombre+' ('+cant+' '+c.dataset.unidad+')':(cant>1?nombre+' × '+cant:nombre);
       items.push({n:det,t:euros(sub),v:sub});
     });
-    var igic=Math.round(base*0.07),total=base+igic;
+    var total=base;
     lineas.textContent='';
     if(!items.length){var p=document.createElement('p');p.className='vacio';p.textContent='Marca uno o varios servicios para ver tu estimación.';lineas.appendChild(p);}
     items.forEach(function(i){var d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');a.textContent=i.n;b.textContent=i.t;d.appendChild(a);d.appendChild(b);lineas.appendChild(d);});
-    baseEl.textContent=euros(base);igicEl.textContent=euros(igic);
-    totalEl.textContent=base?euros(total)+(aMedida?' +':''):(aMedida?'A medida':'0 €');
-    return {items:items,base:base,igic:igic,total:total,aMedida:aMedida};
+        totalEl.textContent=base?euros(total)+(aMedida?' +':''):(aMedida?'A medida':'0 €');
+    return {items:items,base:base,total:total,aMedida:aMedida};
   }
 
   function resumen(){
@@ -657,7 +655,7 @@ footer .redes{display:flex;gap:18px}
     var txt='Hola Nery, he calculado mi presupuesto en tu web.\n\n';
     txt+='Nombre: '+(val('f-nombre')||'-')+'\nTeléfono: '+(val('f-tel')||'-')+'\nNegocio o proyecto: '+(val('f-negocio')||'-')+'\nZona: '+val('f-zona')+'\nCuándo: '+val('f-cuando')+'\n\nServicios:\n';
     r.items.forEach(function(i){txt+='- '+i.n+': '+i.t+'\n'});
-    if(r.base)txt+='\nBase: '+euros(r.base)+'\nIGIC 7 %: '+euros(r.igic)+'\nTotal estimado: '+euros(r.total)+(r.aMedida?' + Proyecto Origen a medida':'')+'\n';
+    if(r.base)txt+='\nTotal estimado (sin IGIC): '+euros(r.total)+(r.aMedida?' + Proyecto Origen a medida':'')+'\n';
     var m=val('f-mensaje');if(m)txt+='\nLo que quiero conseguir: '+m+'\n';
     return {txt:txt,r:r};
   }

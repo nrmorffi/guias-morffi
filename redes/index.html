@@ -217,13 +217,13 @@ section.bloque{padding-block:104px}
       <h2 class="rv">Elige cuánto quieres crecer</h2>
       <p class="lead rv">Dos niveles pensados para negocios locales de Gran Canaria, con el nivel de diseño de un estudio de branding.</p>
     </div>
-    <div class="conm rv"><button class="tg" id="tg" type="button" aria-pressed="false"><i></i><span id="tgl">Ver precios con IGIC</span></button><span>Precios sin impuestos + IGIC 7 %</span></div>
+    <div class="conm rv"><span>Precios finales, sin IGIC</span></div>
     <div class="servicios">
       <article class="serv rv">
         <img class="ico" src="../img/pictograma_09_branding.svg" alt="">
         <span class="para">Paquete básico</span>
         <h3>Presencia</h3>
-        <div class="precio"><span data-base="220">220 €</span><small class="suf">/ mes + IGIC</small></div>
+        <div class="precio"><span data-base="220">220 €</span><small class="suf">/ mes</small></div>
         <p>Para negocios que necesitan estar activos en redes, con publicaciones regulares y una imagen ordenada, usando sus propias fotos.</p>
         <ul>
           <li><span>Instagram y Facebook</span></li>
@@ -241,7 +241,7 @@ section.bloque{padding-block:104px}
         <img class="ico" src="../img/pictograma_10_before-after.svg" alt="">
         <span class="para">Paquete medio</span>
         <h3>Crecimiento</h3>
-        <div class="precio"><span class="dorado" data-base="420">420 €</span><small class="suf">/ mes + IGIC</small></div>
+        <div class="precio"><span class="dorado" data-base="420">420 €</span><small class="suf">/ mes</small></div>
         <p>Para negocios que quieren atraer clientes nuevos: estrategia, diseño propio, reels y contenido grabado en tu local.</p>
         <ul>
           <li><span>Instagram, Facebook y TikTok</span></li>
@@ -308,7 +308,7 @@ section.bloque{padding-block:104px}
 </style>
 <section class="bloque" id="extras" style="padding-top:0">
   <div class="wrap">
-    <div class="cab"><div class="eti rv">A la carta</div><h2 class="rv">Extras cuando los necesites</h2><p class="lead rv">Se suman a cualquiera de los dos paquetes. Precios + IGIC 7 %.</p></div>
+    <div class="cab"><div class="eti rv">A la carta</div><h2 class="rv">Extras cuando los necesites</h2><p class="lead rv">Se suman a cualquiera de los dos paquetes. Precios finales, sin IGIC.</p></div>
     <div class="extras">
       <div class="extra rv"><img src="../img/pictograma_12_proyectos.svg" alt=""><span>Reel extra</span><b>60 €</b><p>Un reel adicional con guion, edición, subtítulos y música.</p></div>
       <div class="extra rv"><img src="../img/pictograma_05_telefono_celular.svg" alt=""><span>Sesión extra</span><b>90 €</b><p>Fotos y vídeo en tu local, hasta 2 h. Ideal para lanzamientos, eventos o nueva carta.</p></div>
@@ -365,7 +365,7 @@ footer .redes{display:flex;flex-wrap:wrap;gap:18px}
     <div class="cab"><div class="eti rv">Preguntas frecuentes</div><h2 class="rv">Antes de empezar</h2></div>
     <div class="faq rv">
       <details><summary>¿Hay permanencia?</summary><p>Sí, un mínimo de 3 meses, porque los resultados en redes se construyen con constancia. Después el servicio se renueva mes a mes y puedes darlo de baja o cambiar de paquete avisando con 15 días.</p></details>
-      <details><summary>¿Cómo se paga?</summary><p>Por adelantado cada mes, por transferencia o Bizum. A los precios se les suma el IGIC del 7 %.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Por adelantado cada mes, por transferencia o Bizum. Los precios son finales: no llevan IGIC.</p></details>
       <details><summary>¿Tengo que aprobar lo que se publica?</summary><p>Sí. Te enviamos el contenido antes de publicarlo e incluye una ronda de cambios al mes.</p></details>
       <details><summary>¿Está incluida la publicidad?</summary><p>No. La gestión de anuncios es un extra desde 120 €/mes, y la inversión en publicidad la pagas directamente a Meta.</p></details>
       <details><summary>¿De quién es el contenido?</summary><p>Tuyo, una vez pagado el mes. Las sesiones en el local se hacen en Gran Canaria; fuera de la isla se presupuesta el desplazamiento.</p></details>
@@ -388,15 +388,6 @@ footer .redes{display:flex;flex-wrap:wrap;gap:18px}
 
 <script>
 {
-  const fmt=n=>n.toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
-  const tg=document.getElementById('tg'),tgl=document.getElementById('tgl');
-  tg.addEventListener('click',()=>{
-    const on=tg.getAttribute('aria-pressed')!=='true';
-    tg.setAttribute('aria-pressed',on);
-    tgl.textContent=on?'Ver precios sin IGIC':'Ver precios con IGIC';
-    document.querySelectorAll('[data-base]').forEach(el=>{const b=+el.dataset.base;el.textContent=fmt(on?Math.round(b*107)/100:b)});
-    document.querySelectorAll('.suf').forEach(el=>el.textContent=on?'/ mes, IGIC incluido':'/ mes + IGIC');
-  });
   if(document.documentElement.classList.contains('js-anim')){
     const els=[...document.querySelectorAll('.rv')];
     els.forEach(el=>{const hs=[...el.parentNode.children].filter(x=>x.classList.contains('rv'));el.style.setProperty('--d',(hs.indexOf(el)%6)*0.09+'s')});
